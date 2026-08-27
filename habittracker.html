@@ -280,6 +280,15 @@
             if (!num) {
                 return;
             }
+            // prevent marking future dates
+            var numInt = parseInt(num, 10);
+            if (isNaN(numInt)) {
+                return;
+            }
+            if (numInt > currentDate) {
+                // ignore clicks for days after today
+                return;
+            }
             var selectedDate = document.getElementById(e.target.id);
             var storageString = "" + (currentMonth + 1) + "-" + num + "-" + currentYear;
             var currentValue = localStorage.getItem(storageString);
